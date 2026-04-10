@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticketing ERP System - Roles</title>
+  <link rel="stylesheet" href="ttezycss.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <button id="hamburgerBtn" class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="logo">
+      <img src="Images/bglogo2.png" alt="TTEZYlogo">
+    </div>
+    <div class="header-title">
+      <h1>TTEZY</h1>
+    </div>
+  </div>
+  <div class="user-info">
+    <span id="currentUserName"></span>
+    <div class="user-avatar">A</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="container-left">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="index.html" id="menuDashboard">Dashboard</a></li>
+        <li><a href="users.html" id="menuUsers">Users List</a></li>
+        <li><a href="roles.html" id="menuRoles">Roles</a></li>
+        <li><a href="reports.html" id="menuReports">Reports</a></li>
+        <li><a href="import.html" class="active" id="menuImports">Import</a></li>
+        <li>
+          <a href="export.html" id="menuExports">Export</a>
+        </li>
+        <li><a href="index.html" id="logoutssn">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+  <!-- Navigation -->
+  <div class="container-right">
+    <!-- Roles View (Default for Roles) -->
+    <div id="rolesView">
+      <div class="detail-card">
+        <h2 class="detail-title">Roles Management</h2>
+        <div id="rolesList"></div>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createRoleModal">Create Role</button>
+        <div class="modal fade" id="createRoleModal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Create Role</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <form id="addRoleForm" class="form-group">
+                  <label>Role Name</label>
+                  <input type="text" id="newRoleName" class="form-control" required placeholder="Enter role name">
+                  <label class="mt-2">Permissions</label>
+                  <textarea id="newRolePermissions" class="form-control" placeholder="Describe permissions"></textarea>
+                  <button type="submit" class="btn btn-primary mt-3">Add Role</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Other views hidden -->
+    <div id="listView" class="hidden"></div>
+    <div id="createView" class="hidden"></div>
+    <div id="detailView" class="hidden"></div>
+    <div id="usersView" class="hidden"></div>
+  </div>
+</div>
+<script src="index.js"></script>
+</body>
+</html>
